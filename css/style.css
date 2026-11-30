@@ -1019,7 +1019,7 @@ body.lightbox-open { overflow:hidden; }
 
 .events-list {
     display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns:repeat(auto-fill, minmax(360px, 1fr));
     gap:26px;
     align-items:start;
 }
@@ -1106,3 +1106,59 @@ body.lightbox-open { overflow:hidden; }
     .events-list { grid-template-columns:1fr; }
     .event-photo { height:200px; }
 }
+
+/* Events: Facebook post, like / share buttons, follow box */
+/* the Facebook post runs edge to edge in the card (Facebook needs at least 350px) */
+.event-fb { margin:4px -24px 14px; overflow:hidden; min-height:120px; background:var(--neutral-light); display:flex; justify-content:center; }
+.event-fb .fb-post, .event-fb .fb-post span, .event-fb iframe { max-width:100% !important; }
+.event-actions {
+    margin-top:16px;
+    padding-top:14px;
+    border-top:1px solid var(--border-color);
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+.event-likes { display:flex; flex-wrap:wrap; gap:8px; }
+.event-btn {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:8px 15px;
+    border-radius:30px;
+    color:#fff;
+    font-size:.86rem;
+    font-weight:600;
+    transition:var(--transition);
+}
+.event-btn:hover { transform:translateY(-2px); box-shadow:0 6px 14px rgba(0,0,0,.15); color:#fff; }
+.event-btn-fb { background:#1877f2; }
+.event-btn-ig { background:linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888); }
+.event-share { display:flex; align-items:center; gap:8px; font-size:.82rem; color:var(--text-light); }
+.event-share a, .event-share button {
+    width:34px; height:34px;
+    border-radius:50%;
+    border:1px solid var(--border-color);
+    background:#fff;
+    color:var(--neutral-dark);
+    display:inline-flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    font-size:.9rem;
+    transition:var(--transition);
+}
+.event-share a:hover, .event-share button:hover { border-color:var(--primary-color); color:var(--primary-color); }
+
+.events-follow {
+    text-align:center;
+    margin:44px auto 0;
+    max-width:720px;
+    padding:30px 24px;
+    background:#fff;
+    border-radius:14px;
+    box-shadow:var(--shadow);
+}
+.events-follow h3 { color:var(--neutral-dark); font-size:1.3rem; margin-bottom:6px; }
+.events-follow p { color:var(--text-light); margin-bottom:16px; }
+.events-follow-links { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }

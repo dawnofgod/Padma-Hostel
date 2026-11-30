@@ -48,6 +48,8 @@ window.PadmaHostel = window.PadmaHostel || {};
         document.getElementById('navLinks').classList.remove('open');
         document.getElementById('hamburger').classList.remove('open');
         window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        document.dispatchEvent(new CustomEvent('padma:pagechange', { detail: { page: pageName } }));
     }
 
     function initNavigation() {

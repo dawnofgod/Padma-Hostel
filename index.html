@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <!-- Security -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: https://iili.io https://images.unsplash.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: https://iili.io https://images.unsplash.com https://*.facebook.com https://*.fbcdn.net; connect-src 'self' https://*.facebook.com https://connect.facebook.net; frame-src https://www.facebook.com https://web.facebook.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -301,6 +301,16 @@
                 </div>
             </div>
             <div class="events-list" id="eventsList"></div>
+            <div class="events-follow" id="eventsFollow" hidden>
+                <h3>Follow us for more updates</h3>
+                <p>Like and follow our pages to see every celebration and achievement first.</p>
+                <div class="events-follow-links">
+                    <a class="event-btn event-btn-fb" href="https://www.facebook.com/profile.php?id=61576040811346" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i> Boys Hostel</a>
+                    <a class="event-btn event-btn-fb" href="https://www.facebook.com/padmagirlshostel" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i> Girls Hostel</a>
+                    <a class="event-btn event-btn-ig" href="https://www.instagram.com/padma_boys_hostel/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> Boys Hostel</a>
+                    <a class="event-btn event-btn-ig" href="https://www.instagram.com/padma_girls_hostel/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> Girls Hostel</a>
+                </div>
+            </div>
             <div class="events-empty" id="eventsEmpty" hidden>
                 <i class="far fa-calendar-alt"></i>
                 <h3>Updates coming soon</h3>
