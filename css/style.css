@@ -1466,3 +1466,37 @@ body.lightbox-open { overflow:hidden; }
     .event-tile-tag { font-size:.75rem; }
     .event-tile-sub { font-size:.75rem; }
 }
+
+/* ============ GALLERY: SWIPE SLIDER ON PHONES ============ */
+@media (max-width:600px) {
+    .gallery-grid {
+        display:flex;
+        grid-template-columns:none;
+        gap:12px;
+        overflow-x:auto;
+        scroll-snap-type:x mandatory;
+        -webkit-overflow-scrolling:touch;
+        padding:4px 2px 14px;
+        margin:0 -20px;            /* run edge to edge on the phone screen */
+        padding-left:20px;
+        padding-right:20px;
+        scroll-padding-left:20px;
+        scrollbar-width:none;
+    }
+    .gallery-grid::-webkit-scrollbar { display:none; }
+    .gallery-grid .gallery-item {
+        flex:0 0 78%;
+        height:auto;
+        aspect-ratio:1 / 1;
+        scroll-snap-align:start;
+    }
+    .gallery-dots { display:flex; justify-content:center; gap:6px; margin-top:4px; }
+    .gallery-dots span {
+        width:7px; height:7px;
+        border-radius:50%;
+        background:#cfcfcf;
+        transition:background .2s ease, width .2s ease;
+    }
+    .gallery-dots span.active { background:var(--primary-color); width:18px; border-radius:4px; }
+}
+@media (min-width:601px) { .gallery-dots { display:none; } }
