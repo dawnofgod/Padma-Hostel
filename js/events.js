@@ -12,11 +12,12 @@ window.PadmaHostel = window.PadmaHostel || {};
         festival:    { label: 'Festival & Celebration', icon: 'fa-star' },
         news:        { label: 'News', icon: 'fa-bullhorn' }
     };
-    const HOSTELS = { boys: 'Boys Hostel', girls: 'Girls Hostel', both: 'Boys & Girls Hostel' };
+    const HOSTELS = { boys: 'Padma Boys Hostel', girls: 'Padma Girls Hostel', both: 'Padma Hostel' };
     const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
                     'August', 'September', 'October', 'November', 'December'];
 
     let posts = [];
+    const active = { hostel: 'all', category: 'all' };
 
     function escapeHTML(value) {
         return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({
@@ -72,12 +73,14 @@ window.PadmaHostel = window.PadmaHostel || {};
             </article>`;
     }
 
-    function render(filter) {
+    function render() {
         const list = document.getElementById('eventsList');
         const empty = document.getElementById('eventsEmpty');
         const shown = posts
             .map((p, i) => ({ p, i }))
-            .filter(x => filter === 'all' || x.p.category === filter);
+            // "both" posts show under Boys and under Girls
+            .filter(x => active.hostel === 'all' || x.p.hostel === active.hostel || x.p.hostel === 'both')
+            .filter(x => active.category === 'all' || x.p.category === active.category);
         list.innerHTML = shown.map(x => buildCard(x.p, x.i)).join('');
         empty.hidden = shown.length > 0;
         if (!shown.length && posts.length) {
@@ -95,6 +98,7 @@ window.PadmaHostel = window.PadmaHostel || {};
             .filter(p => p && p.title)
             .map(p => Object.assign({}, p, {
                 category: CATEGORIES[p.category] ? p.category : 'news',
+                hostel: HOSTELS[p.hostel] ? p.hostel : 'both',
                 photos: (Array.isArray(p.photos) ? p.photos : []).map(safePhoto).filter(Boolean)
             }))
             .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
@@ -106,8 +110,10 @@ window.PadmaHostel = window.PadmaHostel || {};
         filters.addEventListener('click', e => {
             const btn = e.target.closest('.events-filter');
             if (!btn) return;
-            filters.querySelectorAll('.events-filter').forEach(b => b.classList.toggle('active', b === btn));
-            render(btn.dataset.filter);
+            const group = btn.closest('.events-filter-group');
+            group.querySelectorAll('.events-filter').forEach(b => b.classList.toggle('active', b === btn));
+            active[group.dataset.group] = btn.dataset.filter;
+            render();
         });
 
         // Click a photo to see the post's photos full size.
@@ -118,7 +124,7 @@ window.PadmaHostel = window.PadmaHostel || {};
             app.openPhotos(post.photos.map(src => ({ src, alt: post.title })), Number(el.dataset.photo));
         });
 
-        render('all');
+        render();
     }
 
     app.initEvents = initEvents;

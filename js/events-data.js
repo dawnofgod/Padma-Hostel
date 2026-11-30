@@ -11,7 +11,9 @@
    date      "YYYY-MM-DD" (English date, used for ordering - newest shows first)
    dateText  optional: what to show instead, e.g. "Kartik 15, 2083"
    category  "achievement" | "festival" | "news"
-   hostel    "boys" | "girls" | "both"
+   hostel    "boys"  = Padma Boys Hostel
+             "girls" = Padma Girls Hostel
+             "both"  = Padma Hostel (shows under Boys and Girls)
    title     short heading
    text      the story, all on one line inside the quotes.
              To start a new paragraph type \n\n

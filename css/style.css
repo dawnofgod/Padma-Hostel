@@ -989,11 +989,18 @@ body.lightbox-open { overflow:hidden; }
 
 .events-filters {
     display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    margin-bottom:36px;
+}
+.events-filter-group {
+    display:flex;
     flex-wrap:wrap;
     justify-content:center;
     gap:10px;
-    margin-bottom:36px;
 }
+.events-filter-group[data-group="hostel"] .events-filter { font-weight:600; }
 .events-filter {
     font-family:inherit;
     font-size:.92rem;

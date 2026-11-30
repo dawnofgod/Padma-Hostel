@@ -288,10 +288,17 @@
     <section class="section" style="background:var(--neutral-light);">
         <div class="container">
             <div class="events-filters" id="eventsFilters">
-                <button type="button" class="events-filter active" data-filter="all">All</button>
-                <button type="button" class="events-filter" data-filter="achievement"><i class="fas fa-trophy"></i> Achievements</button>
-                <button type="button" class="events-filter" data-filter="festival"><i class="fas fa-star"></i> Festivals &amp; Celebrations</button>
-                <button type="button" class="events-filter" data-filter="news"><i class="fas fa-bullhorn"></i> News</button>
+                <div class="events-filter-group" data-group="hostel">
+                    <button type="button" class="events-filter active" data-filter="all">All Hostels</button>
+                    <button type="button" class="events-filter" data-filter="boys"><i class="fas fa-male"></i> Boys Hostel</button>
+                    <button type="button" class="events-filter" data-filter="girls"><i class="fas fa-female"></i> Girls Hostel</button>
+                </div>
+                <div class="events-filter-group" data-group="category">
+                    <button type="button" class="events-filter active" data-filter="all">All</button>
+                    <button type="button" class="events-filter" data-filter="achievement"><i class="fas fa-trophy"></i> Achievements</button>
+                    <button type="button" class="events-filter" data-filter="festival"><i class="fas fa-star"></i> Festivals &amp; Celebrations</button>
+                    <button type="button" class="events-filter" data-filter="news"><i class="fas fa-bullhorn"></i> News</button>
+                </div>
             </div>
             <div class="events-list" id="eventsList"></div>
             <div class="events-empty" id="eventsEmpty" hidden>
