@@ -108,9 +108,8 @@ img { max-width:100%; height:auto; display:block; }
 }
 .logo h1 {
     font-size:1.5rem;
-    color:var(--primary-color);
+    color:#a85a3c;   /* Padma Hostel brown on every page, whatever the page theme */
     font-weight:600;
-    transition:color .4s ease;
 }
 .logo h1 small {
     display:block;
