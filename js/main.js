@@ -10,6 +10,7 @@
     app.initNavigation();
     app.initCarousels();
     app.initContactForm();
+    app.initGallery();
 
     // Keep the old global name working (for anything that still calls showPage directly).
     window.showPage = app.showPage;
