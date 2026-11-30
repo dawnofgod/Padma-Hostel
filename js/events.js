@@ -63,9 +63,26 @@ window.PadmaHostel = window.PadmaHostel || {};
         return html;
     }
 
+    function isVideo(url) {
+        return /\/(reel|videos|watch)\b|\/share\/[vr]\//i.test(url || '');
+    }
+
+    // Posts without their own photo get a coloured cover of the same size,
+    // so every box lines up. Video posts get a play button that opens the video.
+    function coverHTML(post) {
+        const cat = CATEGORIES[post.category];
+        const url = post.facebook || post.video || post.instagram;
+        const video = isVideo(post.facebook) || !!post.video;
+        const inner =
+            `<i class="fas ${cat.icon} event-cover-icon"></i>` +
+            (video ? `<span class="event-cover-play"><i class="fas fa-play"></i></span><span class="event-cover-label">Watch video</span>` : '');
+        return url
+            ? `<a class="event-cover event-cover-${post.category}" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHTML(post.title)}">${inner}</a>`
+            : `<div class="event-cover event-cover-${post.category}">${inner}</div>`;
+    }
+
     function actionsHTML(post, index) {
         if (!post.facebook && !post.instagram) return '';
-        const isVideo = url => /\/(reel|videos|watch)\b|\/share\/[vr]\//i.test(url);
         const fbLink = (url, label, icon) =>
             `<a class="event-link event-link-fb" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer"><i class="${icon}"></i> ${label}</a>`;
         const links =
@@ -96,7 +113,7 @@ window.PadmaHostel = window.PadmaHostel || {};
             .filter(p => p.trim())
             .map(p => `<p>${escapeHTML(p.trim()).replace(/\n/g, '<br>')}</p>`).join('');
 
-        const media = photosHTML(post, index);
+        const media = photosHTML(post, index) || coverHTML(post);
 
         return `
             <article class="event-card${media ? '' : ' no-photo'}" data-category="${post.category}">
@@ -139,9 +156,35 @@ window.PadmaHostel = window.PadmaHostel || {};
             .filter(x => active.hostel === 'all' || x.p.hostel === active.hostel || x.p.hostel === 'both')
             .filter(x => active.category === 'all' || x.p.category === active.category);
         list.innerHTML = shown.map(x => buildCard(x.p, x.i)).join('');
+        // "All" shows every post in one sliding row of equal boxes;
+        // the other categories show a centred grid.
+        list.classList.toggle('is-slider', active.category === 'all');
+        list.scrollLeft = 0;
+        updateSliderButtons();
         empty.hidden = shown.length > 0;
         empty.querySelector('h3').textContent = posts.length ? 'Nothing here yet' : 'Updates coming soon';
         if (document.getElementById('page-events').classList.contains('active')) setupReadMore(list);
+    }
+
+    /* ---------- slider (All) ---------- */
+
+    function updateSliderButtons() {
+        const list = document.getElementById('eventsList');
+        const prev = document.getElementById('eventsPrev');
+        const next = document.getElementById('eventsNext');
+        if (!prev || !next) return;
+        const slider = list.classList.contains('is-slider');
+        const max = list.scrollWidth - list.clientWidth;
+        prev.hidden = !slider || list.scrollLeft <= 4;
+        next.hidden = !slider || list.scrollLeft >= max - 4;
+    }
+
+    function slide(dir) {
+        const list = document.getElementById('eventsList');
+        const card = list.querySelector('.event-card');
+        const step = card ? card.getBoundingClientRect().width + 24 : list.clientWidth;
+        const perView = Math.max(1, Math.floor(list.clientWidth / step));
+        list.scrollBy({ left: dir * step * perView, behavior: 'smooth' });
     }
 
     function copyLink(btn, url) {
@@ -210,10 +253,15 @@ window.PadmaHostel = window.PadmaHostel || {};
             app.openPhotos(post.photos.map(src => ({ src, alt: post.title })), Number(el.dataset.photo));
         });
 
-        // "Read more" needs the page to be visible to measure the text.
+        // "Read more" and the slider arrows need the page to be visible to measure.
         document.addEventListener('padma:pagechange', e => {
-            if (e.detail.page === 'events') setTimeout(() => setupReadMore(list), 50);
+            if (e.detail.page === 'events') setTimeout(() => { setupReadMore(list); updateSliderButtons(); }, 50);
         });
+
+        document.getElementById('eventsPrev').addEventListener('click', () => slide(-1));
+        document.getElementById('eventsNext').addEventListener('click', () => slide(1));
+        list.addEventListener('scroll', updateSliderButtons, { passive: true });
+        window.addEventListener('resize', updateSliderButtons);
 
         render();
     }
