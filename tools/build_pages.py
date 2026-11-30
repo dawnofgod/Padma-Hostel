@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""
+Padma Hostel - build the separate page addresses.
+
+index.html is the only file to edit by hand. This script copies it into
+
+    boys-hostel/index.html    ->  padmahostel.com.np/boys-hostel/
+    girls-hostel/index.html   ->  padmahostel.com.np/girls-hostel/
+    events/index.html         ->  padmahostel.com.np/events/
+    contact/index.html        ->  padmahostel.com.np/contact/
+
+and gives each copy its own Google title, description, share preview
+(Facebook / WhatsApp) and business details. It also rewrites the
+SEO block of index.html itself and updates sitemap.xml.
+
+Run it from the repository folder after changing index.html:
+
+    python3 tools/build_pages.py
+"""
+import html
+import json
+import os
+import re
+from datetime import date
+
+SITE = 'https://padmahostel.com.np'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+PHONE = '+977-9851236346'
+LOGO = 'https://iili.io/BPQ2KdB.png'
+FB_BOYS = 'https://www.facebook.com/profile.php?id=61576040811346'
+FB_GIRLS = 'https://www.facebook.com/padmagirlshostel'
+IG_BOYS = 'https://www.instagram.com/padma_boys_hostel/'
+IG_GIRLS = 'https://www.instagram.com/padma_girls_hostel/'
+
+BOYS = {
+    '@type': 'Hostel',
+    '@id': SITE + '/boys-hostel/#hostel',
+    'name': 'Padma Boys Hostel',
+    'url': SITE + '/boys-hostel/',
+    'image': 'https://iili.io/BPLSjMx.jpg',
+    'logo': 'https://iili.io/BPLSIyX.png',
+    'telephone': PHONE,
+    'address': {'@type': 'PostalAddress', 'streetAddress': 'Manbhawan, Kumaripati',
+                'addressLocality': 'Lalitpur', 'addressCountry': 'NP'},
+    'hasMap': 'https://maps.app.goo.gl/ZfeGHFf7P1pxHiGZA',
+    'sameAs': [FB_BOYS, IG_BOYS],
+}
+GIRLS_1 = {
+    '@type': 'Hostel',
+    '@id': SITE + '/girls-hostel/#phase-1',
+    'name': 'Padma Girls Hostel - Phase 1 (Pulchowk)',
+    'url': SITE + '/girls-hostel/',
+    'image': 'https://iili.io/BPLShnj.jpg',
+    'logo': 'https://iili.io/BPLSzvt.png',
+    'telephone': PHONE,
+    'address': {'@type': 'PostalAddress', 'streetAddress': 'Natole, Pulchowk',
+                'addressLocality': 'Lalitpur', 'addressCountry': 'NP'},
+    'hasMap': 'https://maps.app.goo.gl/nYE3TVgM52KYYY8F9',
+    'sameAs': [FB_GIRLS, IG_GIRLS],
+}
+GIRLS_2 = dict(GIRLS_1, **{
+    '@id': SITE + '/girls-hostel/#phase-2',
+    'name': 'Padma Girls Hostel - Phase 2 (Kumaripati)',
+    'address': {'@type': 'PostalAddress', 'streetAddress': 'Manbhawan, Kumaripati',
+                'addressLocality': 'Lalitpur', 'addressCountry': 'NP'},
+    'hasMap': 'https://maps.app.goo.gl/LUwvL9cheCqaGyYb9',
+})
+
+# page key -> (folder, share image, business details)
+PAGES = {
+    'home':    ('',              'https://iili.io/BPLSjMx.jpg', [BOYS, GIRLS_1, GIRLS_2]),
+    'boys':    ('boys-hostel',   'https://iili.io/BPLSjMx.jpg', [BOYS]),
+    'girls':   ('girls-hostel',  'https://iili.io/BPLShnj.jpg', [GIRLS_1, GIRLS_2]),
+    'events':  ('events',        'https://iili.io/BPLSjMx.jpg', []),
+    'contact': ('contact',       'https://iili.io/BPLSjMx.jpg', [BOYS, GIRLS_1, GIRLS_2]),
+}
+
+START, END = '    <!-- SEO:START (written by tools/build_pages.py) -->', '    <!-- SEO:END -->'
+
+
+def page_meta(source, key):
+    m = re.search(r'<main id="page-%s"[^>]*>' % key, source)
+    tag = m.group(0)
+    get = lambda a: html.unescape(re.search(r'%s="([^"]*)"' % a, tag).group(1))
+    return get('data-url'), get('data-title'), get('data-description')
+
+
+def seo_block(source, key):
+    url, title, desc = page_meta(source, key)
+    folder, image, business = PAGES[key]
+    e = lambda v: html.escape(v, quote=True)
+    lines = [
+        START,
+        f'    <title>{e(title)}</title>',
+        f'    <meta name="description" content="{e(desc)}">',
+        f'    <link rel="canonical" href="{SITE}{url}">',
+        f'    <meta property="og:type" content="website">',
+        f'    <meta property="og:site_name" content="Padma Hostel">',
+        f'    <meta property="og:title" content="{e(title)}">',
+        f'    <meta property="og:description" content="{e(desc)}">',
+        f'    <meta property="og:url" content="{SITE}{url}">',
+        f'    <meta property="og:image" content="{image}">',
+        f'    <meta property="og:locale" content="en_US">',
+        f'    <meta name="twitter:card" content="summary_large_image">',
+    ]
+    if business:
+        data = {'@context': 'https://schema.org', '@graph': business}
+        lines.append('    <script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>')
+    lines.append(END)
+    return '\n'.join(lines)
+
+
+def set_seo(doc, block):
+    if START in doc:
+        i = doc.index(START)
+        j = doc.index(END) + len(END)
+        return doc[:i] + block + doc[j:]
+    # first run: replace the old title + description lines
+    doc = re.sub(r'    <meta name="description"[^>]*>\n', '', doc, count=1)
+    return re.sub(r'    <title>.*?</title>', lambda _: block, doc, count=1)
+
+
+def set_active(doc, key):
+    doc = re.sub(r'(<main id="page-\w+" class="page) active"', r'\1"', doc)
+    return doc.replace(f'<main id="page-{key}" class="page"', f'<main id="page-{key}" class="page active"', 1)
+
+
+def main():
+    src_path = os.path.join(ROOT, 'index.html')
+    source = open(src_path, encoding='utf-8').read()
+
+    source = set_seo(set_active(source, 'home'), seo_block(source, 'home'))
+    open(src_path, 'w', encoding='utf-8').write(source)
+
+    for key, (folder, _, _) in PAGES.items():
+        if not folder:
+            continue
+        doc = set_active(set_seo(source, seo_block(source, key)), key)
+        doc = doc.replace('<!DOCTYPE html>',
+                          '<!DOCTYPE html>\n<!-- GENERATED from index.html by tools/build_pages.py - do not edit this copy -->', 1)
+        os.makedirs(os.path.join(ROOT, folder), exist_ok=True)
+        open(os.path.join(ROOT, folder, 'index.html'), 'w', encoding='utf-8').write(doc)
+
+    today = date.today().isoformat()
+    urls = ''.join(
+        f'  <url><loc>{SITE}{page_meta(source, k)[0]}</loc><lastmod>{today}</lastmod></url>\n' for k in PAGES)
+    open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
+    print('Built:', ', '.join('/' + (f + '/' if f else '') for f, _, _ in PAGES.values()))
+
+
+if __name__ == '__main__':
+    main()
