@@ -33,6 +33,9 @@ FB_GIRLS = 'https://www.facebook.com/padmagirlshostel'
 IG_BOYS = 'https://www.instagram.com/padma_boys_hostel/'
 IG_GIRLS = 'https://www.instagram.com/padma_girls_hostel/'
 
+AREAS = ['Lalitpur', 'Pulchowk', 'Natole', 'Jawalakhel', 'Kumaripati', 'Manbhawan', 'Lagankhel', 'Satdobato']
+AREA_SERVED = [{'@type': 'Place', 'name': a + ', Lalitpur, Nepal' if a != 'Lalitpur' else 'Lalitpur, Nepal'} for a in AREAS]
+
 BOYS = {
     '@type': 'Hostel',
     '@id': SITE + '/boys-hostel/#hostel',
@@ -41,9 +44,11 @@ BOYS = {
     'image': 'https://iili.io/BPLSjMx.jpg',
     'logo': 'https://iili.io/BPLSIyX.png',
     'telephone': PHONE,
-    'address': {'@type': 'PostalAddress', 'streetAddress': 'Manbhawan, Kumaripati',
+    'address': {'@type': 'PostalAddress', 'streetAddress': 'Manbhawan, Kumaripati (next to Virinchi College)',
                 'addressLocality': 'Lalitpur', 'addressCountry': 'NP'},
     'hasMap': 'https://maps.app.goo.gl/ZfeGHFf7P1pxHiGZA',
+    'geo': {'@type': 'GeoCoordinates', 'latitude': 27.6723342, 'longitude': 85.3181621},
+    'areaServed': AREA_SERVED,
     'sameAs': [FB_BOYS, IG_BOYS],
 }
 GIRLS_1 = {
@@ -57,6 +62,8 @@ GIRLS_1 = {
     'address': {'@type': 'PostalAddress', 'streetAddress': 'Natole, Pulchowk',
                 'addressLocality': 'Lalitpur', 'addressCountry': 'NP'},
     'hasMap': 'https://maps.app.goo.gl/nYE3TVgM52KYYY8F9',
+    'geo': {'@type': 'GeoCoordinates', 'latitude': 27.6751564, 'longitude': 85.317138},
+    'areaServed': AREA_SERVED,
     'sameAs': [FB_GIRLS, IG_GIRLS],
 }
 GIRLS_2 = dict(GIRLS_1, **{
@@ -65,6 +72,7 @@ GIRLS_2 = dict(GIRLS_1, **{
     'address': {'@type': 'PostalAddress', 'streetAddress': 'Manbhawan, Kumaripati',
                 'addressLocality': 'Lalitpur', 'addressCountry': 'NP'},
     'hasMap': 'https://maps.app.goo.gl/LUwvL9cheCqaGyYb9',
+    'geo': {'@type': 'GeoCoordinates', 'latitude': 27.6712855, 'longitude': 85.3164754},
 })
 
 # page key -> (folder, share image, business details)
