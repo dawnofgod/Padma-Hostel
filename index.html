@@ -28,6 +28,7 @@
                 <li><a class="nav-link" data-page="home" data-show-page="home">Home</a></li>
                 <li><a class="nav-link" data-page="boys" data-show-page="boys">Boys Hostel</a></li>
                 <li><a class="nav-link" data-page="girls" data-show-page="girls">Girls Hostel</a></li>
+                <li><a class="nav-link" data-page="events" data-show-page="events">Events</a></li>
                 <li><a class="nav-link nav-cta" data-page="contact" data-show-page="contact">Contact</a></li>
             </ul>
             <button class="hamburger" id="hamburger" aria-label="Menu">
@@ -275,6 +276,37 @@
     </section>
 </main>
 
+<!-- ============ EVENTS & UPDATES PAGE ============ -->
+<main id="page-events" class="page">
+    <section class="events-hero">
+        <div>
+            <h1>Events &amp; Updates</h1>
+            <p>Life at Padma Hostel — student achievements, festival celebrations and the latest news from our boys and girls hostels.</p>
+        </div>
+    </section>
+
+    <section class="section" style="background:var(--neutral-light);">
+        <div class="container">
+            <div class="events-filters" id="eventsFilters">
+                <button type="button" class="events-filter active" data-filter="all">All</button>
+                <button type="button" class="events-filter" data-filter="achievement"><i class="fas fa-trophy"></i> Achievements</button>
+                <button type="button" class="events-filter" data-filter="festival"><i class="fas fa-star"></i> Festivals &amp; Celebrations</button>
+                <button type="button" class="events-filter" data-filter="news"><i class="fas fa-bullhorn"></i> News</button>
+            </div>
+            <div class="events-list" id="eventsList"></div>
+            <div class="events-empty" id="eventsEmpty" hidden>
+                <i class="far fa-calendar-alt"></i>
+                <h3>Updates coming soon</h3>
+                <p>We'll share our students' achievements and celebrations here. Meanwhile, follow us on Instagram:</p>
+                <p class="events-empty-links">
+                    <a href="https://www.instagram.com/padma_boys_hostel/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> Boys Hostel</a>
+                    <a href="https://www.instagram.com/padma_girls_hostel/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> Girls Hostel</a>
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+
 <!-- ============ CONTACT PAGE ============ -->
 <main id="page-contact" class="page">
     <section class="contact-hero">
@@ -355,6 +387,7 @@
                     <li><a data-show-page="home">Home</a></li>
                     <li><a data-show-page="boys">Boys Hostel</a></li>
                     <li><a data-show-page="girls">Girls Hostel</a></li>
+                    <li><a data-show-page="events">Events</a></li>
                     <li><a data-show-page="contact">Contact</a></li>
                 </ul>
             </div>
@@ -375,10 +408,12 @@
 
 
 <script src="js/reviews-data.js" defer></script>
+<script src="js/events-data.js" defer></script>
 <script src="js/navigation.js" defer></script>
 <script src="js/carousel.js" defer></script>
 <script src="js/contact-form.js" defer></script>
 <script src="js/gallery.js" defer></script>
+<script src="js/events.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>
