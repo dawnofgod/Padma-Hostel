@@ -12,6 +12,7 @@
     app.initContactForm();
     app.initGallery();
     app.initEvents();
+    app.initPopup();
 
     // Keep the old global name working (for anything that still calls showPage directly).
     window.showPage = app.showPage;
