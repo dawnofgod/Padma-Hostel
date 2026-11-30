@@ -92,8 +92,34 @@ window.PadmaHostel = window.PadmaHostel || {};
         show();
     }
 
+    // Phones: the gallery is a swipe slider (see CSS); these dots show the position.
+    function setupSliderDots() {
+        document.querySelectorAll('.gallery-grid').forEach(grid => {
+            const items = grid.querySelectorAll('.gallery-item');
+            if (items.length < 2) return;
+            const dots = document.createElement('div');
+            dots.className = 'gallery-dots';
+            dots.setAttribute('aria-hidden', 'true');
+            dots.innerHTML = Array.from(items).map((_, i) => `<span${i === 0 ? ' class="active"' : ''}></span>`).join('');
+            grid.after(dots);
+            let ticking = false;
+            grid.addEventListener('scroll', () => {
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(() => {
+                    const step = items[0].getBoundingClientRect().width + 12;
+                    const max = grid.scrollWidth - grid.clientWidth;
+                    const idx = grid.scrollLeft >= max - 4 ? items.length - 1 : Math.round(grid.scrollLeft / step);
+                    Array.from(dots.children).forEach((d, i) => d.classList.toggle('active', i === idx));
+                    ticking = false;
+                });
+            }, { passive: true });
+        });
+    }
+
     function initGallery() {
         buildLightbox();
+        setupSliderDots();
 
         document.addEventListener('click', e => {
             const item = e.target.closest('.gallery-item');
