@@ -207,7 +207,7 @@ img { max-width:100%; height:auto; display:block; }
 /* Category cards */
 .category-grid {
     display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(310px, 1fr));
+    grid-template-columns:repeat(auto-fit, minmax(min(310px, 100%), 1fr));
     gap:30px;
     max-width:920px;
     margin:0 auto;
@@ -1457,3 +1457,12 @@ body.lightbox-open { overflow:hidden; }
     cursor:pointer;
 }
 .promo-close:hover { background:#a85a3c; }
+
+/* ============ SMALL-PHONE FIXES ============ */
+.contact-section > * { min-width:0; }            /* grid boxes may shrink below their content */
+.contact-info p span { overflow-wrap:anywhere; }  /* long email address wraps instead of overflowing */
+@media (max-width:600px) {
+    .contact-info, .contact-form-box { padding:24px 18px; }
+    .event-tile-tag { font-size:.75rem; }
+    .event-tile-sub { font-size:.75rem; }
+}
