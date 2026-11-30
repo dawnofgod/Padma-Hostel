@@ -1036,11 +1036,11 @@ body.lightbox-open { overflow:hidden; }
 .event-card:hover { transform:translateY(-5px); box-shadow:0 15px 30px rgba(0,0,0,.13); }
 .event-photo {
     position:relative;
-    height:230px;
+    height:260px;
     overflow:hidden;
     cursor:pointer;
 }
-.event-photo img, .event-thumb img { width:100%; height:100%; object-fit:cover; transition:var(--transition); }
+.event-photo img, .event-thumb img { width:100%; height:100%; object-fit:cover; object-position:center top; transition:var(--transition); }
 .event-photo:hover img, .event-thumb:hover img { transform:scale(1.06); }
 .event-photo-count {
     position:absolute;

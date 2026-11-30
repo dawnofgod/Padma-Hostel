@@ -65,8 +65,14 @@ window.PadmaHostel = window.PadmaHostel || {};
 
     function actionsHTML(post, index) {
         if (!post.facebook && !post.instagram) return '';
+        const isVideo = url => /\/(reel|videos|watch)\b|\/share\/[vr]\//i.test(url);
+        const fbLink = (url, label, icon) =>
+            `<a class="event-link event-link-fb" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer"><i class="${icon}"></i> ${label}</a>`;
         const links =
-            (post.facebook ? `<a class="event-link event-link-fb" href="${escapeHTML(post.facebook)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i> View on Facebook</a>` : '') +
+            (post.facebook ? (isVideo(post.facebook)
+                ? fbLink(post.facebook, 'Watch on Facebook', 'fas fa-play-circle')
+                : fbLink(post.facebook, 'View on Facebook', 'fab fa-facebook')) : '') +
+            (post.video ? fbLink(post.video, 'Watch video', 'fas fa-play-circle') : '') +
             (post.instagram ? `<a class="event-link event-link-ig" href="${escapeHTML(post.instagram)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> View on Instagram</a>` : '');
         const shareUrl = post.facebook || post.instagram;
         const share =
@@ -155,7 +161,8 @@ window.PadmaHostel = window.PadmaHostel || {};
                 hostel: HOSTELS[p.hostel] ? p.hostel : 'both',
                 photos: (Array.isArray(p.photos) ? p.photos : []).map(safePhoto).filter(Boolean),
                 facebook: safeLink(p.facebook, 'facebook.com'),
-                instagram: safeLink(p.instagram, 'instagram.com')
+                instagram: safeLink(p.instagram, 'instagram.com'),
+                video: safeLink(p.video, 'facebook.com')
             }))
             .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
 

@@ -19,14 +19,15 @@
              To start a new paragraph type \n\n
    photos    list of photo links (0 or more). Upload photos to iili.io
              (or the images/ folder of this repo) and paste the direct link.
-   facebook  optional: FULL address of the Facebook post, e.g.
-             https://www.facebook.com/padmagirlshostel/posts/pfbid0...
-             (open the post, then copy the address bar - short
-             facebook.com/share/... links cannot be embedded).
-             The post is shown on the site with its photos, plus
-             "Like on Facebook" and share buttons.
+   facebook  optional: link to the Facebook post (any link works,
+             including facebook.com/share/... links). Adds a
+             "View on Facebook" link and share buttons.
+   facebook  can also be a video/reel link (facebook.com/reel/...):
+             the card then says "Watch on Facebook".
+   video     optional: a second Facebook link to a video of the same
+             event - adds a "Watch video" link.
    instagram optional: Instagram post link, e.g. https://www.instagram.com/p/XXXX/
-             Adds a "Like on Instagram" button.
+             Adds a "View on Instagram" link.
 
    EXAMPLE (copy everything between the curly brackets, including the comma):
     {
@@ -51,6 +52,74 @@ window.PadmaHostel = window.PadmaHostel || {};
 PadmaHostel.EVENTS = [
 
     /* ---- add new updates here, newest at the top ---- */
+
+    {
+        date: "2026-11-10",
+        category: "festival",
+        hostel: "girls",
+        title: "Other hostels play Deusi Bhailo at Padma Hostel",
+        text: "Deusi Bhailo teams from other hostels visited Padma Hostel this Tihar. We welcomed them with music, dance and Tihar wishes. 🪔🎶",
+        photos: [],
+        facebook: "https://www.facebook.com/reel/3047468162300331",
+        instagram: ""
+    },
+
+    {
+        date: "2026-11-10",
+        category: "festival",
+        hostel: "girls",
+        title: "Tihar glimpse at Padma Girls Hostel",
+        text: "Padma Girls Hostel lit up with lights and colours for Tihar. Happy Tihar to all our residents and their families! 🪔✨",
+        photos: [],
+        facebook: "https://www.facebook.com/reel/1096060476600831",
+        instagram: ""
+    },
+
+    {
+        date: "2026-11-09",
+        category: "festival",
+        hostel: "both",
+        title: "Deusi Bhailo at other hostels",
+        text: "Padma Hostel's Deusi Bhailo team went out to play at other hostels this Tihar, singing, dancing and sharing Tihar blessings. 🪔🎤",
+        photos: [],
+        facebook: "https://www.facebook.com/padmagirlshostel/posts/pfbid02xkPW3n6GWTDHED1ActJoUQpogHobsWauXHsmD89MyErYwQTfzFAEZuRQ4QuEoKFJl",
+        video: "https://www.facebook.com/reel/1154219947111529",
+        instagram: ""
+    },
+
+    {
+        date: "2026-10-22",
+        category: "festival",
+        hostel: "girls",
+        title: "Dashain Celebration 2083",
+        text: "Residents of Padma Girls Hostel celebrated Dashain 2083 together with a special program. Happy Dashain! 🌼",
+        photos: [],
+        facebook: "https://www.facebook.com/reel/1797557231289105",
+        instagram: ""
+    },
+
+    {
+        date: "2026-05-19",
+        category: "news",
+        hostel: "both",
+        title: "Admission Open for Boys & Girls",
+        text: "Admissions are open at Padma Hostel, Lalitpur, for both boys and girls.\n\nPadma Boys Hostel: Manbhawan, Kumaripati. Padma Girls Hostel Phase 1: Pulchowk, Natole. Phase 2: Manbhawan, Kumaripati.\n\nCall 9851236346 or 9841303212 to book your room.",
+        photos: ["images/events/admission-open-2026.jpg"],
+        facebook: "https://www.facebook.com/padmagirlshostel/posts/pfbid0T9w9yfpcksbVYjTqip7jxyXuigq71prKGP2R6qUSu5Kxx8XGQnMa5evyuzpShuNZl",
+        video: "https://www.facebook.com/reel/1018892120613786",
+        instagram: ""
+    },
+
+    {
+        date: "2025-08-27",
+        category: "festival",
+        hostel: "girls",
+        title: "Teej Celebration 2082",
+        text: "Teej Celebration 2082 at Padma Girls Hostel, with songs, dance and a special Teej program. 💃❤️",
+        photos: [],
+        facebook: "https://www.facebook.com/reel/4227738000882014",
+        instagram: ""
+    },
 
     {
         date: "2025-08-17",
