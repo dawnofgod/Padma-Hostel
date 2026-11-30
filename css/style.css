@@ -1500,3 +1500,8 @@ body.lightbox-open { overflow:hidden; }
     .gallery-dots span.active { background:var(--primary-color); width:18px; border-radius:4px; }
 }
 @media (min-width:601px) { .gallery-dots { display:none; } }
+
+/* ============ DESKTOP MENU: centred next to the logo ============ */
+@media (min-width:769px) {
+    .navbar .nav-links { margin:0 auto; }   /* menu sits in the middle of the space beside the logo */
+}
