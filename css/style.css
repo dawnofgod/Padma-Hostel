@@ -1399,37 +1399,3 @@ body.lightbox-open { overflow:hidden; }
     .event-tile .event-thumb-play { top:38%; width:40px; height:40px; }
     .event-tile-info { padding:30px 10px 9px; }
 }
-
-/* ============ NEARBY PLACES (Boys / Girls pages) ============ */
-.nearby-wrap { max-width:960px; margin:44px auto 0; text-align:left; }
-.nearby-heading { text-align:center; font-size:1.5rem; color:var(--neutral-dark); margin-bottom:10px; }
-.nearby-intro { text-align:center; color:var(--text-light); max-width:720px; margin:0 auto 6px; font-size:.95rem; }
-.nearby-np { font-size:.9rem; margin-bottom:24px; }
-.nearby-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:22px; }
-.nearby-card {
-    flex:1 1 360px;
-    max-width:460px;
-    background:#fff;
-    border-radius:14px;
-    box-shadow:var(--shadow);
-    padding:22px 24px;
-}
-.nearby-card h3 { font-size:1.1rem; color:var(--neutral-dark); margin-bottom:2px; }
-.nearby-card h3 i { color:var(--primary-color); margin-right:6px; }
-.nearby-area { color:var(--text-light); font-size:.85rem; margin-bottom:12px; }
-.nearby-list li {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:12px;
-    padding:9px 0;
-    border-top:1px solid var(--border-color);
-    font-size:.92rem;
-}
-.nearby-place i { width:20px; color:var(--primary-color); margin-right:6px; text-align:center; }
-.nearby-dist { color:var(--text-light); font-size:.85rem; white-space:nowrap; }
-.nearby-source { text-align:center; color:var(--text-light); font-size:.78rem; margin-top:14px; }
-@media (max-width:600px) {
-    .nearby-card { padding:18px; }
-    .nearby-list li { font-size:.86rem; }
-}

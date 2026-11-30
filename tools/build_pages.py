@@ -84,6 +84,16 @@ PAGES = {
     'contact': ('contact',       'https://iili.io/BPLSjMx.jpg', [BOYS, GIRLS_1, GIRLS_2]),
 }
 
+# search words for each page (keywords tag - Google mostly ignores it,
+# other search engines may use it; the title/description/business details matter more)
+KEYWORDS = {
+    'home':    'Padma Hostel, hostel in Lalitpur, boys hostel Lalitpur, girls hostel Lalitpur, hostel Pulchowk, hostel Jawalakhel, hostel Kumaripati, hostel Lagankhel, hostel Satdobato, student hostel Lalitpur',
+    'boys':    'Padma Boys Hostel, boys hostel Lalitpur, boys hostel Kumaripati, boys hostel Jawalakhel, boys hostel Pulchowk, boys hostel Lagankhel, boys hostel Satdobato, boys hostel near Virinchi College, student hostel Lalitpur',
+    'girls':   'Padma Girls Hostel, girls hostel Lalitpur, girls hostel Pulchowk, girls hostel Natole, girls hostel Kumaripati, girls hostel Jawalakhel, girls hostel Lagankhel, girls hostel Satdobato, ladies hostel Lalitpur, girls hostel near Pulchowk Campus',
+    'events':  'Padma Hostel events, Padma Boys Hostel, Padma Girls Hostel, hostel Lalitpur',
+    'contact': 'Padma Hostel contact, hostel booking Lalitpur, Padma Boys Hostel phone, Padma Girls Hostel phone',
+}
+
 START, END = '    <!-- SEO:START (written by tools/build_pages.py) -->', '    <!-- SEO:END -->'
 
 
@@ -102,6 +112,7 @@ def seo_block(source, key):
         START,
         f'    <title>{e(title)}</title>',
         f'    <meta name="description" content="{e(desc)}">',
+        f'    <meta name="keywords" content="{e(KEYWORDS[key])}">',
         f'    <link rel="canonical" href="{SITE}{url}">',
         f'    <meta property="og:type" content="website">',
         f'    <meta property="og:site_name" content="Padma Hostel">',
