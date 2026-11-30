@@ -613,7 +613,12 @@ img { max-width:100%; height:auto; display:block; }
 .reviews-link {
     text-align:center;
     margin-top:26px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px 26px;
 }
+.reviews-rating .fa-google { color:#4285f4; font-size:1.05rem; }
 .reviews-link a {
     color:var(--primary-color);
     font-weight:500;

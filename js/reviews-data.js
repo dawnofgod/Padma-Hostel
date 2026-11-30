@@ -1,7 +1,7 @@
 /* ============================================================
    Padma Hostel - reviews data
-   Sample reviews - edit text/names/dates here.
-   To pull real Google reviews you would need a Google Places API key.
+   Reviews copied from the hostels' Google Maps reviews.
+   To add or change one, edit the name/date/text below.
    ============================================================ */
 'use strict';
 
