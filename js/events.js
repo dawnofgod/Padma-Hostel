@@ -15,7 +15,7 @@ window.PadmaHostel = window.PadmaHostel || {};
         festival:    { label: 'Festival & Celebration', icon: 'fa-star' },
         news:        { label: 'News', icon: 'fa-bullhorn' }
     };
-    const HOSTELS = { boys: 'Padma Boys Hostel', girls: 'Padma Girls Hostel', both: 'Padma Hostel' };
+    const HOSTELS = { boys: 'Padma Boys Hostel', girls: 'Padma Girls Hostel', both: 'Padma Boys & Girls Hostel' };
     const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
                     'August', 'September', 'October', 'November', 'December'];
 
@@ -84,6 +84,12 @@ window.PadmaHostel = window.PadmaHostel || {};
         return `<div class="event-actions"><div class="event-links">${links}</div>${share}</div>`;
     }
 
+    // Joint posts are labelled with both hostels.
+    function hostelLabels(hostel) {
+        const names = hostel === 'both' ? [HOSTELS.boys, HOSTELS.girls] : [HOSTELS[hostel]];
+        return names.map(n => `<span class="event-hostel">${escapeHTML(n)}</span>`).join('');
+    }
+
     function buildCard(post, index) {
         const cat = CATEGORIES[post.category];
         const paragraphs = String(post.text || '').split(/\n\s*\n/)
@@ -98,7 +104,7 @@ window.PadmaHostel = window.PadmaHostel || {};
                 <div class="event-body">
                     <div class="event-meta">
                         <span class="event-tag event-tag-${post.category}"><i class="fas ${cat.icon}"></i> ${cat.label}</span>
-                        <span class="event-hostel">${escapeHTML(HOSTELS[post.hostel])}</span>
+                        ${hostelLabels(post.hostel)}
                     </div>
                     <h3>${escapeHTML(post.title)}</h3>
                     <div class="event-date"><i class="far fa-calendar-alt"></i> ${escapeHTML(formatDate(post))}</div>

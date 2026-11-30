@@ -1063,9 +1063,9 @@ body.lightbox-open { overflow:hidden; }
     display:flex;
     flex-wrap:wrap;
     align-items:center;
-    gap:8px 12px;
+    gap:6px 6px;
     margin-bottom:10px;
-    font-size:.8rem;
+    font-size:.78rem;
 }
 .event-tag {
     padding:3px 11px;
@@ -1077,7 +1077,7 @@ body.lightbox-open { overflow:hidden; }
 .event-tag-achievement { background:#d4a017; }
 .event-tag-festival { background:#c0392b; }
 .event-tag-news { background:#2c3e50; }
-.event-hostel { color:var(--text-light); font-weight:500; }
+.event-hostel { color:var(--text-light); font-weight:500; background:var(--neutral-light); border:1px solid var(--border-color); padding:2px 9px; border-radius:20px; }
 .event-card h3 { font-size:1.2rem; color:var(--neutral-dark); line-height:1.35; margin-bottom:6px; }
 .event-date { color:var(--text-light); font-size:.85rem; margin-bottom:12px; }
 .event-date i { margin-right:4px; }

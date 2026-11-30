@@ -13,7 +13,7 @@
    category  "achievement" | "festival" | "news"
    hostel    "boys"  = Padma Boys Hostel
              "girls" = Padma Girls Hostel
-             "both"  = Padma Hostel (shows under Boys and Girls)
+             "both"  = shows under Boys and Girls, labelled with both hostels
    title     short heading
    text      the story, all on one line inside the quotes.
              To start a new paragraph type \n\n
