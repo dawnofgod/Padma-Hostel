@@ -7,7 +7,7 @@ window.PadmaHostel = window.PadmaHostel || {};
 
 (function (app) {
     const MAIN_LOGO = 'https://iili.io/BPQ2KdB.png';
-    const PAGES = ['home', 'boys', 'girls', 'contact'];
+    const PAGES = ['home', 'boys', 'girls', 'events', 'contact'];
 
     function showPage(pageName, prefilledHostel) {
         if (PAGES.indexOf(pageName) === -1) return;

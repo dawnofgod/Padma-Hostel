@@ -63,8 +63,17 @@ window.PadmaHostel = window.PadmaHostel || {};
 
     function open(item) {
         const grid = item.closest('.gallery-grid');
-        photos = Array.from(grid.querySelectorAll('.gallery-item img')).map(i => ({ src: i.src, alt: i.alt }));
-        current = Array.from(grid.querySelectorAll('.gallery-item')).indexOf(item);
+        openPhotos(
+            Array.from(grid.querySelectorAll('.gallery-item img')).map(i => ({ src: i.src, alt: i.alt })),
+            Array.from(grid.querySelectorAll('.gallery-item')).indexOf(item)
+        );
+    }
+
+    // Open any list of photos ({src, alt}) starting at index (also used by the Events page).
+    function openPhotos(list, index) {
+        if (!list || !list.length) return;
+        photos = list;
+        current = Math.min(Math.max(index || 0, 0), list.length - 1);
         show();
         box.classList.add('open');
         box.setAttribute('aria-hidden', 'false');
@@ -100,4 +109,5 @@ window.PadmaHostel = window.PadmaHostel || {};
     }
 
     app.initGallery = initGallery;
+    app.openPhotos = openPhotos;
 })(window.PadmaHostel);
