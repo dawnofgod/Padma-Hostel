@@ -1,9 +1,9 @@
 /* ============================================================
    Padma Hostel - Events & Updates page
    Reads the posts from js/events-data.js and shows them as cards.
-   Each post is a small card: photo(s), title, date, caption
-   (long captions get "Read more"), links to the Facebook /
-   Instagram post and share buttons.
+   Each post is a small square tile (picture, category, title, date).
+   Clicking a tile opens a popup with the caption, links to the
+   Facebook / Instagram post and share buttons.
    ============================================================ */
 'use strict';
 
@@ -12,7 +12,7 @@ window.PadmaHostel = window.PadmaHostel || {};
 (function (app) {
     const CATEGORIES = {
         achievement: { label: 'Achievement', icon: 'fa-trophy' },
-        festival:    { label: 'Festival & Celebration', icon: 'fa-star' },
+        festival:    { label: 'Festival', icon: 'fa-star' },
         news:        { label: 'News', icon: 'fa-bullhorn' }
     };
     const HOSTELS = { boys: 'Padma Boys Hostel', girls: 'Padma Girls Hostel', both: 'Padma Boys & Girls Hostel' };
@@ -46,39 +46,8 @@ window.PadmaHostel = window.PadmaHostel || {};
         return Number(m[3]) + ' ' + MONTHS[Number(m[2]) - 1] + ' ' + m[1];
     }
 
-    function photosHTML(post, index) {
-        const photos = post.photos;
-        if (!photos.length) return '';
-        let html =
-            `<div class="event-photo" data-event="${index}" data-photo="0">` +
-                `<img src="${escapeHTML(photos[0])}" alt="${escapeHTML(post.title)}" loading="lazy">` +
-                (photos.length > 1 ? `<span class="event-photo-count"><i class="far fa-images"></i> ${photos.length}</span>` : '') +
-            `</div>`;
-        if (photos.length > 1) {
-            html += '<div class="event-thumbs">' + photos.slice(1, 5).map((src, i) =>
-                `<div class="event-thumb" data-event="${index}" data-photo="${i + 1}">` +
-                    `<img src="${escapeHTML(src)}" alt="${escapeHTML(post.title)}" loading="lazy">` +
-                `</div>`).join('') + '</div>';
-        }
-        return html;
-    }
-
     function isVideo(url) {
         return /\/(reel|videos|watch)\b|\/share\/[vr]\//i.test(url || '');
-    }
-
-    // Posts without their own photo get a coloured cover of the same size,
-    // so every box lines up. Video posts get a play button that opens the video.
-    function coverHTML(post) {
-        const cat = CATEGORIES[post.category];
-        const url = post.facebook || post.video || post.instagram;
-        const video = isVideo(post.facebook) || !!post.video;
-        const inner =
-            `<i class="fas ${cat.icon} event-cover-icon"></i>` +
-            (video ? `<span class="event-cover-play"><i class="fas fa-play"></i></span><span class="event-cover-label">Watch video</span>` : '');
-        return url
-            ? `<a class="event-cover event-cover-${post.category}" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHTML(post.title)}">${inner}</a>`
-            : `<div class="event-cover event-cover-${post.category}">${inner}</div>`;
     }
 
     function actionsHTML(post, index) {
@@ -103,46 +72,105 @@ window.PadmaHostel = window.PadmaHostel || {};
 
     // Joint posts are labelled with both hostels.
     function hostelLabels(hostel) {
-        const names = hostel === 'both' ? [HOSTELS.boys, HOSTELS.girls] : [HOSTELS[hostel]];
-        return names.map(n => `<span class="event-hostel">${escapeHTML(n)}</span>`).join('');
+        // short labels so everything fits on one line in the small box
+        const SHORT = { boys: 'Boys Hostel', girls: 'Girls Hostel' };
+        const keys = hostel === 'both' ? ['boys', 'girls'] : [hostel];
+        return keys.map(k => `<span class="event-hostel" title="${escapeHTML(HOSTELS[k])}">${SHORT[k]}</span>`).join('');
     }
 
-    function buildCard(post, index) {
-        const cat = CATEGORIES[post.category];
-        const paragraphs = String(post.text || '').split(/\n\s*\n/)
+    function postImage(post) {
+        return post.photos[0] || post.thumb || '';
+    }
+
+    function captionHTML(post) {
+        return String(post.text || '').split(/\n\s*\n/)
             .filter(p => p.trim())
             .map(p => `<p>${escapeHTML(p.trim()).replace(/\n/g, '<br>')}</p>`).join('');
+    }
 
-        const media = photosHTML(post, index) || coverHTML(post);
-
+    // Small square tile: picture, category, title, date. Click opens the details.
+    function buildCard(post, index) {
+        const cat = CATEGORIES[post.category];
+        const img = postImage(post);
+        const video = isVideo(post.facebook);
         return `
-            <article class="event-card${media ? '' : ' no-photo'}" data-category="${post.category}">
-                ${media}
-                <div class="event-body">
-                    <div class="event-meta">
-                        <span class="event-tag event-tag-${post.category}"><i class="fas ${cat.icon}"></i> ${cat.label}</span>
-                        ${hostelLabels(post.hostel)}
-                    </div>
+            <article class="event-card event-tile event-cover-${post.category}" data-open="${index}" tabindex="0" role="button" aria-label="${escapeHTML(post.title)}">
+                ${img ? `<img src="${escapeHTML(img)}" alt="" loading="lazy">` : `<i class="fas ${cat.icon} event-cover-icon"></i>`}
+                <span class="event-tag event-tag-${post.category} event-tile-tag"><i class="fas ${cat.icon}"></i> ${cat.label}</span>
+                ${video ? '<span class="event-thumb-play"><i class="fas fa-play"></i></span>' : ''}
+                <div class="event-tile-info">
                     <h3>${escapeHTML(post.title)}</h3>
-                    <div class="event-date"><i class="far fa-calendar-alt"></i> ${escapeHTML(formatDate(post))}</div>
-                    <div class="event-text">${paragraphs}</div>
-                    <button type="button" class="event-more" hidden>Read more</button>
-                    ${actionsHTML(post, index)}
+                    <div class="event-tile-sub">
+                        <span><i class="far fa-calendar-alt"></i> ${escapeHTML(formatDate(post))}</span>
+                        <span class="event-tile-hostels">${hostelLabels(post.hostel)}</span>
+                    </div>
                 </div>
             </article>`;
     }
 
-    // Long captions are cut to a few lines with a "Read more" button.
-    function setupReadMore(list) {
-        list.querySelectorAll('.event-text').forEach(text => {
-            text.classList.add('clamped');
-            const more = text.nextElementSibling;
-            if (text.scrollHeight > text.clientHeight + 2) {
-                more.hidden = false;
-            } else {
-                text.classList.remove('clamped');
+    /* ---------- details popup ---------- */
+
+    let modal;
+
+    function buildModal() {
+        modal = document.createElement('div');
+        modal.className = 'event-modal';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.hidden = true;
+        modal.innerHTML = '<div class="event-modal-box"><button type="button" class="event-modal-close" aria-label="Close"><i class="fas fa-times"></i></button><div class="event-modal-content"></div></div>';
+        document.body.appendChild(modal);
+        modal.addEventListener('click', e => {
+            if (e.target === modal || e.target.closest('.event-modal-close')) { closeModal(); return; }
+            const copy = e.target.closest('[data-copy]');
+            if (copy) {
+                const post = posts[Number(copy.dataset.copy)];
+                copyLink(copy, post.facebook || post.instagram);
+                return;
+            }
+            const photo = e.target.closest('[data-event]');
+            if (photo && app.openPhotos) {
+                const post = posts[Number(photo.dataset.event)];
+                app.openPhotos(post.photos.map(src => ({ src, alt: post.title })), 0);
             }
         });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && !modal.hidden && !document.querySelector('.lightbox.open')) closeModal();
+        }, true);   // runs before the photo viewer's own Esc handler
+    }
+
+    function openModal(index) {
+        const post = posts[index];
+        const cat = CATEGORIES[post.category];
+        const img = postImage(post);
+        let media = '';
+        if (post.photos.length) {
+            media = `<div class="event-modal-media" data-event="${index}"><img src="${escapeHTML(img)}" alt="${escapeHTML(post.title)}"></div>`;
+        } else if (img) {
+            const url = post.facebook || post.video || post.instagram;
+            const play = isVideo(post.facebook) ? '<span class="event-thumb-play"><i class="fas fa-play"></i></span>' : '';
+            media = `<a class="event-modal-media" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHTML(img)}" alt="${escapeHTML(post.title)}">${play}</a>`;
+        }
+        modal.querySelector('.event-modal-content').innerHTML = `
+            ${media}
+            <div class="event-modal-body">
+                <div class="event-meta">
+                    <span class="event-tag event-tag-${post.category}"><i class="fas ${cat.icon}"></i> ${cat.label}</span>
+                    ${hostelLabels(post.hostel)}
+                </div>
+                <h3>${escapeHTML(post.title)}</h3>
+                <div class="event-date"><i class="far fa-calendar-alt"></i> ${escapeHTML(formatDate(post))}</div>
+                <div class="event-text">${captionHTML(post)}</div>
+                ${actionsHTML(post, index)}
+            </div>`;
+        modal.hidden = false;
+        document.body.classList.add('lightbox-open');
+        modal.querySelector('.event-modal-close').focus();
+    }
+
+    function closeModal() {
+        modal.hidden = true;
+        document.body.classList.remove('lightbox-open');
     }
 
     /* ---------- list + filters ---------- */
@@ -163,7 +191,6 @@ window.PadmaHostel = window.PadmaHostel || {};
         updateSliderButtons();
         empty.hidden = shown.length > 0;
         empty.querySelector('h3').textContent = posts.length ? 'Nothing here yet' : 'Updates coming soon';
-        if (document.getElementById('page-events').classList.contains('active')) setupReadMore(list);
     }
 
     /* ---------- slider (All) ---------- */
@@ -209,6 +236,7 @@ window.PadmaHostel = window.PadmaHostel || {};
                 category: CATEGORIES[p.category] ? p.category : 'news',
                 hostel: HOSTELS[p.hostel] ? p.hostel : 'both',
                 photos: (Array.isArray(p.photos) ? p.photos : []).map(safePhoto).filter(Boolean),
+                thumb: safePhoto(p.thumb),
                 facebook: safeLink(p.facebook, 'facebook.com'),
                 instagram: safeLink(p.instagram, 'instagram.com'),
                 video: safeLink(p.video, 'facebook.com')
@@ -230,32 +258,19 @@ window.PadmaHostel = window.PadmaHostel || {};
             render();
         });
 
+        buildModal();
         list.addEventListener('click', e => {
-            // read more / less
-            const more = e.target.closest('.event-more');
-            if (more) {
-                const text = more.previousElementSibling;
-                const open = text.classList.toggle('clamped') === false;
-                more.textContent = open ? 'Show less' : 'Read more';
-                return;
-            }
-            // copy link
-            const copy = e.target.closest('[data-copy]');
-            if (copy) {
-                const post = posts[Number(copy.dataset.copy)];
-                copyLink(copy, post.facebook || post.instagram);
-                return;
-            }
-            // click a photo to see the post's photos full size
-            const el = e.target.closest('[data-event]');
-            if (!el || !app.openPhotos) return;
-            const post = posts[Number(el.dataset.event)];
-            app.openPhotos(post.photos.map(src => ({ src, alt: post.title })), Number(el.dataset.photo));
+            const tile = e.target.closest('[data-open]');
+            if (tile) openModal(Number(tile.dataset.open));
+        });
+        list.addEventListener('keydown', e => {
+            const tile = e.target.closest('[data-open]');
+            if (tile && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openModal(Number(tile.dataset.open)); }
         });
 
-        // "Read more" and the slider arrows need the page to be visible to measure.
+        // The slider arrows need the page to be visible to measure.
         document.addEventListener('padma:pagechange', e => {
-            if (e.detail.page === 'events') setTimeout(() => { setupReadMore(list); updateSliderButtons(); }, 50);
+            if (e.detail.page === 'events') setTimeout(updateSliderButtons, 50);
         });
 
         document.getElementById('eventsPrev').addEventListener('click', () => slide(-1));

@@ -17,6 +17,9 @@
    title     short heading
    text      the story, all on one line inside the quotes.
              To start a new paragraph type \n\n
+   thumb     optional: square picture for the box, e.g. "images/events/tihar.jpg"
+             (a screenshot of the Facebook post works well).
+             Clicking it opens the Facebook post / video.
    photos    list of photo links (0 or more). Upload photos to iili.io
              (or the images/ folder of this repo) and paste the direct link.
    facebook  optional: link to the Facebook post (any link works,
@@ -58,6 +61,7 @@ PadmaHostel.EVENTS = [
         category: "festival",
         hostel: "both",
         title: "Other hostels play Deusi Bhailo at Padma Hostel",
+        thumb: "images/events/other-hostels-deusi-bhailo.jpg",
         text: "Deusi Bhailo teams from other hostels visited Padma Hostel this Tihar. We welcomed them with music, dance and Tihar wishes. 🪔🎶",
         photos: [],
         facebook: "https://www.facebook.com/reel/3047468162300331",
@@ -69,6 +73,7 @@ PadmaHostel.EVENTS = [
         category: "festival",
         hostel: "both",
         title: "Tihar glimpse at Padma Hostel",
+        thumb: "images/events/tihar-2083.jpg",
         text: "Padma Hostel lit up with lights and colours for Tihar. Happy Tihar to all our residents and their families! 🪔✨",
         photos: [],
         facebook: "https://www.facebook.com/reel/1096060476600831",
@@ -80,6 +85,7 @@ PadmaHostel.EVENTS = [
         category: "festival",
         hostel: "both",
         title: "Deusi Bhailo at other hostels",
+        thumb: "images/events/deusi-bhailo-other-hostels.jpg",
         text: "Padma Hostel's Deusi Bhailo team went out to play at other hostels this Tihar, singing, dancing and sharing Tihar blessings. 🪔🎤",
         photos: [],
         facebook: "https://www.facebook.com/padmagirlshostel/posts/pfbid02xkPW3n6GWTDHED1ActJoUQpogHobsWauXHsmD89MyErYwQTfzFAEZuRQ4QuEoKFJl",
@@ -92,6 +98,7 @@ PadmaHostel.EVENTS = [
         category: "festival",
         hostel: "both",
         title: "Dashain Celebration 2083",
+        thumb: "images/events/dashain-2083.jpg",
         text: "Residents of Padma Boys and Girls Hostel celebrated Dashain 2083 together with a special program. Happy Dashain! 🌼",
         photos: [],
         facebook: "https://www.facebook.com/reel/1797557231289105",
@@ -115,6 +122,7 @@ PadmaHostel.EVENTS = [
         category: "festival",
         hostel: "girls",
         title: "Teej Celebration 2082",
+        thumb: "images/events/teej-2082.jpg",
         text: "Teej Celebration 2082 at Padma Girls Hostel, with songs, dance and a special Teej program. 💃❤️",
         photos: [],
         facebook: "https://www.facebook.com/reel/4227738000882014",
@@ -126,6 +134,7 @@ PadmaHostel.EVENTS = [
         category: "festival",
         hostel: "girls",
         title: "Padma Hostel at DAV FEST 2025",
+        thumb: "images/events/dav-fest-2025.jpg",
         text: "✨ Proud to be a part of DAV FEST 2025 🎉 organized by DAV College, Bhanimandal, Lalitpur!\n\nPadma Boys Hostel and Padma Girls Hostel came together, celebrating energy, creativity, and unity with the DAV family 🙌💫.\n\nCherishing the unforgettable memories and moments! ❤️",
         photos: [],
         facebook: "https://www.facebook.com/padmagirlshostel/posts/pfbid02FZrWjEHQ8zJVtsNMit8hhrTUAS9KJZYz9GvsCH2sm2e4zwdBN5TgdKxVuNFPYxg2l",
