@@ -486,6 +486,19 @@ img { max-width:100%; height:auto; display:block; }
 }
 .gallery-item:hover .gallery-overlay { opacity:1; }
 .gallery-overlay i { color:white; font-size:36px; }
+/* Label for temporary stock photos (remove when real photos are added) */
+.sample-badge {
+    position:absolute;
+    top:10px; left:10px;
+    z-index:1;
+    background:rgba(0,0,0,.65);
+    color:#fff;
+    font-size:.75rem;
+    font-weight:500;
+    padding:4px 10px;
+    border-radius:20px;
+    pointer-events:none;
+}
 
 /* ============ REVIEWS CAROUSEL ============ */
 .reviews-block {
