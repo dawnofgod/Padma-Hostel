@@ -13,7 +13,7 @@
    category  "achievement" | "festival" | "news"
    hostel    "boys"  = Padma Boys Hostel
              "girls" = Padma Girls Hostel
-             "both"  = Padma Hostel (shows under Boys and Girls)
+             "both"  = shows under Boys and Girls, labelled with both hostels
    title     short heading
    text      the story, all on one line inside the quotes.
              To start a new paragraph type \n\n
@@ -56,7 +56,7 @@ PadmaHostel.EVENTS = [
     {
         date: "2026-11-10",
         category: "festival",
-        hostel: "girls",
+        hostel: "both",
         title: "Other hostels play Deusi Bhailo at Padma Hostel",
         text: "Deusi Bhailo teams from other hostels visited Padma Hostel this Tihar. We welcomed them with music, dance and Tihar wishes. 🪔🎶",
         photos: [],
@@ -67,9 +67,9 @@ PadmaHostel.EVENTS = [
     {
         date: "2026-11-10",
         category: "festival",
-        hostel: "girls",
-        title: "Tihar glimpse at Padma Girls Hostel",
-        text: "Padma Girls Hostel lit up with lights and colours for Tihar. Happy Tihar to all our residents and their families! 🪔✨",
+        hostel: "both",
+        title: "Tihar glimpse at Padma Hostel",
+        text: "Padma Hostel lit up with lights and colours for Tihar. Happy Tihar to all our residents and their families! 🪔✨",
         photos: [],
         facebook: "https://www.facebook.com/reel/1096060476600831",
         instagram: ""
@@ -90,9 +90,9 @@ PadmaHostel.EVENTS = [
     {
         date: "2026-10-22",
         category: "festival",
-        hostel: "girls",
+        hostel: "both",
         title: "Dashain Celebration 2083",
-        text: "Residents of Padma Girls Hostel celebrated Dashain 2083 together with a special program. Happy Dashain! 🌼",
+        text: "Residents of Padma Boys and Girls Hostel celebrated Dashain 2083 together with a special program. Happy Dashain! 🌼",
         photos: [],
         facebook: "https://www.facebook.com/reel/1797557231289105",
         instagram: ""
@@ -124,7 +124,7 @@ PadmaHostel.EVENTS = [
     {
         date: "2025-08-17",
         category: "festival",
-        hostel: "both",
+        hostel: "girls",
         title: "Padma Hostel at DAV FEST 2025",
         text: "✨ Proud to be a part of DAV FEST 2025 🎉 organized by DAV College, Bhanimandal, Lalitpur!\n\nPadma Boys Hostel and Padma Girls Hostel came together, celebrating energy, creativity, and unity with the DAV family 🙌💫.\n\nCherishing the unforgettable memories and moments! ❤️",
         photos: [],
