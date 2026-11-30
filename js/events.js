@@ -1,9 +1,9 @@
 /* ============================================================
    Padma Hostel - Events & Updates page
    Reads the posts from js/events-data.js and shows them as cards.
-   Posts with a Facebook link show the real Facebook post (photos,
-   caption, like count) plus "Like on Facebook / Instagram" and
-   share buttons.
+   Each post is a small card: photo(s), title, date, caption
+   (long captions get "Read more"), links to the Facebook /
+   Instagram post and share buttons.
    ============================================================ */
 'use strict';
 
@@ -18,12 +18,9 @@ window.PadmaHostel = window.PadmaHostel || {};
     const HOSTELS = { boys: 'Padma Boys Hostel', girls: 'Padma Girls Hostel', both: 'Padma Hostel' };
     const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
                     'August', 'September', 'October', 'November', 'December'];
-    const FB_SDK = 'https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v21.0';
-    const FB_WAIT_MS = 8000;   // if Facebook hasn't shown the post by then, show our own text
 
     let posts = [];
     const active = { hostel: 'all', category: 'all' };
-    let fbState = 'idle';      // idle | loading | ready | failed
 
     function escapeHTML(value) {
         return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({
@@ -68,17 +65,17 @@ window.PadmaHostel = window.PadmaHostel || {};
 
     function actionsHTML(post, index) {
         if (!post.facebook && !post.instagram) return '';
-        const likes =
-            (post.facebook ? `<a class="event-btn event-btn-fb" href="${escapeHTML(post.facebook)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i> Like on Facebook</a>` : '') +
-            (post.instagram ? `<a class="event-btn event-btn-ig" href="${escapeHTML(post.instagram)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> Like on Instagram</a>` : '');
+        const links =
+            (post.facebook ? `<a class="event-link event-link-fb" href="${escapeHTML(post.facebook)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i> View on Facebook</a>` : '') +
+            (post.instagram ? `<a class="event-link event-link-ig" href="${escapeHTML(post.instagram)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> View on Instagram</a>` : '');
         const shareUrl = post.facebook || post.instagram;
         const share =
-            `<div class="event-share"><span>Share:</span>` +
+            `<div class="event-share">` +
                 `<a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" title="Share on Facebook"><i class="fab fa-facebook-f"></i></a>` +
                 `<a href="https://wa.me/?text=${encodeURIComponent(post.title + ' - ' + shareUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp"><i class="fab fa-whatsapp"></i></a>` +
                 `<button type="button" data-copy="${index}" aria-label="Copy link" title="Copy link"><i class="fas fa-link"></i></button>` +
             `</div>`;
-        return `<div class="event-actions"><div class="event-likes">${likes}</div>${share}</div>`;
+        return `<div class="event-actions"><div class="event-links">${links}</div>${share}</div>`;
     }
 
     function buildCard(post, index) {
@@ -87,15 +84,10 @@ window.PadmaHostel = window.PadmaHostel || {};
             .filter(p => p.trim())
             .map(p => `<p>${escapeHTML(p.trim()).replace(/\n/g, '<br>')}</p>`).join('');
 
-        // With a Facebook post, Facebook shows the caption and photos; our own
-        // text stays hidden unless the Facebook post can't be loaded.
-        const fbEmbed = post.facebook
-            ? `<div class="event-fb"><div class="fb-post" data-href="${escapeHTML(post.facebook)}" data-show-text="true"></div></div>`
-            : '';
-        const media = post.facebook ? '' : photosHTML(post, index);
+        const media = photosHTML(post, index);
 
         return `
-            <article class="event-card${media || fbEmbed ? '' : ' no-photo'}" data-category="${post.category}">
+            <article class="event-card${media ? '' : ' no-photo'}" data-category="${post.category}">
                 ${media}
                 <div class="event-body">
                     <div class="event-meta">
@@ -104,64 +96,24 @@ window.PadmaHostel = window.PadmaHostel || {};
                     </div>
                     <h3>${escapeHTML(post.title)}</h3>
                     <div class="event-date"><i class="far fa-calendar-alt"></i> ${escapeHTML(formatDate(post))}</div>
-                    ${fbEmbed}
-                    <div class="event-text"${post.facebook ? ' hidden' : ''}>${paragraphs}</div>
+                    <div class="event-text">${paragraphs}</div>
+                    <button type="button" class="event-more" hidden>Read more</button>
                     ${actionsHTML(post, index)}
                 </div>
             </article>`;
     }
 
-    /* ---------- Facebook embedded posts ---------- */
-
-    function eventsPageVisible() {
-        const page = document.getElementById('page-events');
-        return page && page.classList.contains('active');
-    }
-
-    function sizeFacebookPosts(list) {
-        list.querySelectorAll('.fb-post').forEach(el => {
-            // Facebook allows 350-750px wide posts
-            const w = Math.round(el.parentElement.clientWidth);
-            el.setAttribute('data-width', String(Math.max(350, Math.min(750, w || 350))));
-        });
-    }
-
-    function showFallbackText(list) {
-        list.querySelectorAll('.event-fb').forEach(box => {
-            if (box.querySelector('iframe')) return;      // Facebook post is there
-            box.hidden = true;
-            const text = box.parentElement.querySelector('.event-text');
-            if (text) text.hidden = false;
-        });
-    }
-
-    function renderFacebookPosts() {
-        const list = document.getElementById('eventsList');
-        if (!list || !list.querySelector('.fb-post') || !eventsPageVisible()) return;
-        sizeFacebookPosts(list);
-
-        if (fbState === 'ready' && window.FB && window.FB.XFBML) {
-            window.FB.XFBML.parse(list);
-        } else if (fbState === 'idle') {
-            fbState = 'loading';
-            const script = document.createElement('script');
-            script.src = FB_SDK;
-            script.async = true;
-            script.defer = true;
-            script.crossOrigin = 'anonymous';
-            script.onload = () => { fbState = 'ready'; };
-            script.onerror = () => { fbState = 'failed'; showFallbackText(list); };
-            if (!document.getElementById('fb-root')) {
-                const root = document.createElement('div');
-                root.id = 'fb-root';
-                document.body.prepend(root);
+    // Long captions are cut to a few lines with a "Read more" button.
+    function setupReadMore(list) {
+        list.querySelectorAll('.event-text').forEach(text => {
+            text.classList.add('clamped');
+            const more = text.nextElementSibling;
+            if (text.scrollHeight > text.clientHeight + 2) {
+                more.hidden = false;
+            } else {
+                text.classList.remove('clamped');
             }
-            document.body.appendChild(script);
-        } else if (fbState === 'failed') {
-            showFallbackText(list);
-            return;
-        }
-        setTimeout(() => showFallbackText(list), FB_WAIT_MS);
+        });
     }
 
     /* ---------- list + filters ---------- */
@@ -177,7 +129,7 @@ window.PadmaHostel = window.PadmaHostel || {};
         list.innerHTML = shown.map(x => buildCard(x.p, x.i)).join('');
         empty.hidden = shown.length > 0;
         empty.querySelector('h3').textContent = posts.length ? 'Nothing here yet' : 'Updates coming soon';
-        renderFacebookPosts();
+        if (document.getElementById('page-events').classList.contains('active')) setupReadMore(list);
     }
 
     function copyLink(btn, url) {
@@ -223,6 +175,14 @@ window.PadmaHostel = window.PadmaHostel || {};
         });
 
         list.addEventListener('click', e => {
+            // read more / less
+            const more = e.target.closest('.event-more');
+            if (more) {
+                const text = more.previousElementSibling;
+                const open = text.classList.toggle('clamped') === false;
+                more.textContent = open ? 'Show less' : 'Read more';
+                return;
+            }
             // copy link
             const copy = e.target.closest('[data-copy]');
             if (copy) {
@@ -237,9 +197,9 @@ window.PadmaHostel = window.PadmaHostel || {};
             app.openPhotos(post.photos.map(src => ({ src, alt: post.title })), Number(el.dataset.photo));
         });
 
-        // Facebook posts need the page to be visible to get their size.
+        // "Read more" needs the page to be visible to measure the text.
         document.addEventListener('padma:pagechange', e => {
-            if (e.detail.page === 'events') setTimeout(renderFacebookPosts, 50);
+            if (e.detail.page === 'events') setTimeout(() => setupReadMore(list), 50);
         });
 
         render();
