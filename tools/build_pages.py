@@ -104,6 +104,15 @@ def page_meta(source, key):
     return get('data-url'), get('data-title'), get('data-description')
 
 
+def faq_items(source, key):
+    """Questions and answers shown in that page's FAQ, so Google can show them too."""
+    m = re.search(r'<main id="page-%s".*?</main>' % key, source, re.S)
+    if not m:
+        return []
+    return [(html.unescape(q).strip(), html.unescape(re.sub(r'<[^>]+>', '', a)).strip())
+            for q, a in re.findall(r'<summary>(.*?)</summary>\s*<div class="faq-a">(.*?)</div>', m.group(0), re.S)]
+
+
 def seo_block(source, key):
     url, title, desc = page_meta(source, key)
     folder, image, business = PAGES[key]
@@ -123,8 +132,13 @@ def seo_block(source, key):
         f'    <meta property="og:locale" content="en_US">',
         f'    <meta name="twitter:card" content="summary_large_image">',
     ]
-    if business:
-        data = {'@context': 'https://schema.org', '@graph': business}
+    graph = list(business)
+    faq = faq_items(source, key)
+    if faq:
+        graph.append({'@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]})
+    if graph:
+        data = {'@context': 'https://schema.org', '@graph': graph}
         lines.append('    <script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>')
     lines.append(END)
     return '\n'.join(lines)
