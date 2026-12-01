@@ -186,7 +186,10 @@ window.PadmaHostel = window.PadmaHostel || {};
         list.innerHTML = shown.map(x => buildCard(x.p, x.i)).join('');
         // "All" shows every post in one sliding row of equal boxes;
         // the other categories show a centred grid.
-        list.classList.toggle('is-slider', active.category === 'all');
+        // Phones: always one sliding row. Computers: sliding row when no
+        // category is picked, otherwise a centred grid.
+        const phone = window.matchMedia('(max-width: 600px)').matches;
+        list.classList.toggle('is-slider', phone || active.category === 'all');
         list.scrollLeft = 0;
         updateSliderButtons();
         empty.hidden = shown.length > 0;
@@ -253,8 +256,10 @@ window.PadmaHostel = window.PadmaHostel || {};
             const btn = e.target.closest('.events-filter');
             if (!btn) return;
             const group = btn.closest('.events-filter-group');
-            group.querySelectorAll('.events-filter').forEach(b => b.classList.toggle('active', b === btn));
-            active[group.dataset.group] = btn.dataset.filter;
+            // tap a chosen button again to unselect it (= show all)
+            const turningOff = btn.classList.contains('active');
+            group.querySelectorAll('.events-filter').forEach(b => b.classList.toggle('active', !turningOff && b === btn));
+            active[group.dataset.group] = turningOff ? 'all' : btn.dataset.filter;
             render();
         });
 
@@ -277,6 +282,8 @@ window.PadmaHostel = window.PadmaHostel || {};
         document.getElementById('eventsNext').addEventListener('click', () => slide(1));
         list.addEventListener('scroll', updateSliderButtons, { passive: true });
         window.addEventListener('resize', updateSliderButtons);
+        // switching between phone and computer layout (e.g. rotating a tablet)
+        window.matchMedia('(max-width: 600px)').addEventListener('change', render);
 
         render();
     }

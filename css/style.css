@@ -1616,3 +1616,22 @@ body.lightbox-open { overflow:hidden; }
     .wa-fab-label { display:none; }
     .wa-box { bottom:68px; }
 }
+
+/* ============ EVENTS FILTERS: compact on phones ============ */
+@media (max-width:600px) {
+    .events-filters { gap:8px; margin-bottom:22px; }
+    .events-filter-group {
+        flex-wrap:nowrap;
+        justify-content:flex-start;
+        overflow-x:auto;
+        max-width:100%;
+        padding:2px 2px 4px;
+        gap:6px;
+        scrollbar-width:none;
+    }
+    .events-filter-group::-webkit-scrollbar { display:none; }
+    .events-filter { font-size:.78rem; padding:6px 12px; white-space:nowrap; flex:0 0 auto; }
+    .events-filter i { margin-right:3px; }
+    .hide-phone { display:none; }
+    .events-nav { display:none !important; }   /* phones swipe instead */
+}
