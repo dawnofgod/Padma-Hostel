@@ -131,7 +131,7 @@ PadmaHostel.EVENTS = [
 
     {
         date: "2025-08-17",
-        category: "festival",
+        category: "achievement",
         hostel: "girls",
         title: "Padma Hostel at DAV FEST 2025",
         thumb: "images/events/dav-fest-2025.jpg",
