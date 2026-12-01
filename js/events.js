@@ -256,10 +256,12 @@ window.PadmaHostel = window.PadmaHostel || {};
             const btn = e.target.closest('.events-filter');
             if (!btn) return;
             const group = btn.closest('.events-filter-group');
-            // tap a chosen button again to unselect it (= show all)
-            const turningOff = btn.classList.contains('active');
-            group.querySelectorAll('.events-filter').forEach(b => b.classList.toggle('active', !turningOff && b === btn));
-            active[group.dataset.group] = turningOff ? 'all' : btn.dataset.filter;
+            // Phones have no "All" button: tapping a chosen button again
+            // unselects it (= show all). Computers keep the "All" buttons.
+            const turningOff = btn.classList.contains('active') && btn.dataset.filter !== 'all';
+            const pick = turningOff ? group.querySelector('[data-filter="all"]') : btn;
+            group.querySelectorAll('.events-filter').forEach(b => b.classList.toggle('active', b === pick));
+            active[group.dataset.group] = pick ? pick.dataset.filter : 'all';
             render();
         });
 
