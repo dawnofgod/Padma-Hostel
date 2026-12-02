@@ -1467,6 +1467,15 @@ body.lightbox-open { overflow:hidden; }
     .event-tile-sub { font-size:.75rem; }
 }
 
+/* ============ GALLERY: centre the last row on computers ============ */
+@media (min-width:601px) {
+    .gallery-grid { display:flex; flex-wrap:wrap; justify-content:center; }
+    .gallery-grid .gallery-item { flex:0 0 calc((100% - 54px) / 4); }
+}
+@media (min-width:601px) and (max-width:900px) {
+    .gallery-grid .gallery-item { flex-basis:calc((100% - 36px) / 3); }
+}
+
 /* ============ GALLERY: SWIPE SLIDER ON PHONES ============ */
 @media (max-width:600px) {
     .gallery-grid {
