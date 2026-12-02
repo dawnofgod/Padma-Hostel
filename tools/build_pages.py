@@ -2,18 +2,22 @@
 """
 Padma Hostel - build the separate page addresses.
 
-index.html is the only file to edit by hand. This script copies it into
+template.html is the only page file to edit by hand. It holds every
+page of the site. This script writes one file per page:
 
+    index.html                ->  padmahostel.com.np/
     boys-hostel/index.html    ->  padmahostel.com.np/boys-hostel/
     girls-hostel/index.html   ->  padmahostel.com.np/girls-hostel/
     events/index.html         ->  padmahostel.com.np/events/
     contact/index.html        ->  padmahostel.com.np/contact/
 
-and gives each copy its own Google title, description, share preview
-(Facebook / WhatsApp) and business details. It also rewrites the
-SEO block of index.html itself and updates sitemap.xml.
+Each file keeps the shared header and footer but only ITS OWN page
+content, so Google sees five different pages (not five copies of one).
+Each also gets its own Google title, description, share preview
+(Facebook / WhatsApp), business details and FAQ, and sitemap.xml is
+updated.
 
-Run it from the repository folder after changing index.html:
+Run it from the repository folder after changing template.html:
 
     python3 tools/build_pages.py
 """
@@ -159,21 +163,26 @@ def set_active(doc, key):
     return doc.replace(f'<main id="page-{key}" class="page"', f'<main id="page-{key}" class="page active"', 1)
 
 
-def main():
-    src_path = os.path.join(ROOT, 'index.html')
-    source = open(src_path, encoding='utf-8').read()
+def only_page(doc, key):
+    """Remove every <main> page except the one for key, and mark it active."""
+    def keep(m):
+        return m.group(0) if m.group(1) == key else ''
+    doc = re.sub(r'<!-- =+ [^>]*PAGE =+ -->\s*(?=<main id="page-)', '', doc)
+    doc = re.sub(r'<main id="page-(\w+)".*?</main>\s*', keep, doc, flags=re.S)
+    return set_active(doc, key)
 
-    source = set_seo(set_active(source, 'home'), seo_block(source, 'home'))
-    open(src_path, 'w', encoding='utf-8').write(source)
+
+def main():
+    src_path = os.path.join(ROOT, 'template.html')
+    source = open(src_path, encoding='utf-8').read()
+    banner = '<!DOCTYPE html>\n<!-- GENERATED from template.html by tools/build_pages.py - edit template.html, not this file -->'
 
     for key, (folder, _, _) in PAGES.items():
-        if not folder:
-            continue
-        doc = set_active(set_seo(source, seo_block(source, key)), key)
-        doc = doc.replace('<!DOCTYPE html>',
-                          '<!DOCTYPE html>\n<!-- GENERATED from index.html by tools/build_pages.py - do not edit this copy -->', 1)
-        os.makedirs(os.path.join(ROOT, folder), exist_ok=True)
-        open(os.path.join(ROOT, folder, 'index.html'), 'w', encoding='utf-8').write(doc)
+        doc = only_page(set_seo(source, seo_block(source, key)), key)
+        doc = doc.replace('<!DOCTYPE html>', banner, 1)
+        out_dir = os.path.join(ROOT, folder) if folder else ROOT
+        os.makedirs(out_dir, exist_ok=True)
+        open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8').write(doc)
 
     today = date.today().isoformat()
     urls = ''.join(

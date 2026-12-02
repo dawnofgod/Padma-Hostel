@@ -11,6 +11,6 @@ Website for hostel
 | https://padmahostel.com.np/events/ | Events & Updates |
 | https://padmahostel.com.np/contact/ | Contact & booking |
 
-Edit only `index.html`, then run `python3 tools/build_pages.py`. It copies the page into the folders above with each page's own Google title, description, share preview and business details, and updates `sitemap.xml`.
+Edit only `template.html` (it holds every page), then run `python3 tools/build_pages.py`. It writes index.html and the folders above, each with only its own page content plus its own Google title, description, share preview, business details and FAQ, and updates `sitemap.xml`.
 
 Events posts live in `js/events-data.js` (instructions at the top of that file).

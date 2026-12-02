@@ -1,14 +1,14 @@
 /* ============================================================
    Padma Hostel - page navigation and mobile menu
-   Each section has its own address that can be shared and found
-   on Google:
+   Each page is its own address (and its own file, so Google lists
+   each one separately):
      /               Padma Hostel (both hostels)
      /boys-hostel/   Padma Boys Hostel
      /girls-hostel/  Padma Girls Hostel
      /events/        Events & Updates
      /contact/       Contact & booking
-   Switching sections updates the address bar, page title and
-   description, and the browser Back button works.
+   Menu links are normal links to those addresses. "Book Your Stay"
+   opens /contact/?hostel=... so the form is pre-filled.
    ============================================================ */
 'use strict';
 
@@ -16,95 +16,76 @@ window.PadmaHostel = window.PadmaHostel || {};
 
 (function (app) {
     const MAIN_LOGO = 'https://iili.io/BPQ2KdB.png';
-    const PAGES = ['home', 'boys', 'girls', 'events', 'contact'];
+    const URLS = {
+        home: '/',
+        boys: '/boys-hostel/',
+        girls: '/girls-hostel/',
+        events: '/events/',
+        contact: '/contact/'
+    };
 
     function pageForPath(path) {
-        const clean = '/' + String(path || '/').replace(/^\/+|\/+$/g, '').replace(/index\.html$/, '');
-        const found = Array.from(document.querySelectorAll('.page[data-url]'))
-            .find(p => p.dataset.url.replace(/\/+$/, '') === clean.replace(/\/+$/, ''));
-        return found ? found.id.replace('page-', '') : 'home';
+        const clean = '/' + String(path || '/').replace(/^\/+|\/+$/g, '').replace(/index\.html$/, '').replace(/\/+$/, '');
+        const key = Object.keys(URLS).find(k => URLS[k].replace(/\/+$/, '') === clean.replace(/\/+$/, ''));
+        return key || 'home';
     }
 
-    function updateHead(target) {
-        if (!target) return;
-        if (target.dataset.title) document.title = target.dataset.title;
-        const desc = document.querySelector('meta[name="description"]');
-        if (desc && target.dataset.description) desc.setAttribute('content', target.dataset.description);
-        const canon = document.querySelector('link[rel="canonical"]');
-        if (canon && target.dataset.url) canon.setAttribute('href', 'https://padmahostel.com.np' + target.dataset.url);
+    function prefillHostel(value) {
+        const sel = document.getElementById('hostel');
+        if (!sel || !value) return;
+        if (value === 'Girls Hostel') sel.value = 'Girls Hostel - Phase 1 (Pulchowk)';
+        else if (value === 'Boys Hostel') sel.value = 'Boys Hostel';
+        else sel.value = value;
     }
 
-    // options.push: add the page to browser history (default true)
-    // options.scroll: scroll to the top (default true)
-    function showPage(pageName, prefilledHostel, options) {
-        if (PAGES.indexOf(pageName) === -1) return;
-        options = Object.assign({ push: true, scroll: true }, options);
-
-        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-        const target = document.getElementById('page-' + pageName);
-        if (target) target.classList.add('active');
-
-        // address bar, title and description
-        updateHead(target);
-        if (options.push && target && target.dataset.url && location.pathname !== target.dataset.url) {
-            history.pushState({ page: pageName }, '', target.dataset.url);
-        }
-
-        // active nav link
+    // Set up the page shown in this file: active menu link, colour theme.
+    function markPage(pageName) {
         document.querySelectorAll('.nav-link').forEach(a => {
             a.classList.toggle('active', a.dataset.page === pageName);
         });
-
-        // theme
         document.body.classList.remove('theme-boys', 'theme-girls', 'theme-contact');
         if (pageName === 'boys') document.body.classList.add('theme-boys');
         else if (pageName === 'girls') document.body.classList.add('theme-girls');
         else if (pageName === 'contact') document.body.classList.add('theme-contact');
+        const logo = document.getElementById('navLogo');
+        if (logo) logo.src = MAIN_LOGO;
+    }
 
-        // header logo - always use the main Padma Hostel logo
-        document.getElementById('navLogo').src = MAIN_LOGO;
-
-        // pre-fill hostel preference if passed (from Book Your Stay)
-        if (pageName === 'contact' && prefilledHostel) {
-            const sel = document.getElementById('hostel');
-            if (sel) {
-                if (prefilledHostel === 'Girls Hostel') {
-                    sel.value = 'Girls Hostel - Phase 1 (Pulchowk)';
-                } else if (prefilledHostel === 'Boys Hostel') {
-                    sel.value = 'Boys Hostel';
-                } else {
-                    sel.value = prefilledHostel;
-                }
-            }
-        }
-
-        // close mobile menu
+    function closeMenu() {
         document.getElementById('navLinks').classList.remove('open');
         document.getElementById('hamburger').classList.remove('open');
-        if (options.scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-        document.dispatchEvent(new CustomEvent('padma:pagechange', { detail: { page: pageName } }));
+    // Go to another page (a normal page load), optionally pre-filling the booking form.
+    function showPage(pageName, prefilledHostel) {
+        if (!URLS[pageName]) return;
+        const here = document.getElementById('page-' + pageName);
+        if (here) {                       // already on that page
+            if (pageName === 'contact') prefillHostel(prefilledHostel);
+            closeMenu();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+        let url = URLS[pageName];
+        if (pageName === 'contact' && prefilledHostel) url += '?hostel=' + encodeURIComponent(prefilledHostel);
+        location.href = url;
     }
 
     function initNavigation() {
-        // Any element with data-show-page="..." opens that page
-        // (replaces the old inline onclick="showPage(...)" handlers).
-        // Links keep their real address (for Google and "open in new tab");
-        // a normal click switches the section without reloading.
+        // Menu and footer links are real links. Buttons that carry a hostel
+        // choice (Book Your Stay), links to the page already open, and
+        // buttons without an address are handled here.
         document.addEventListener('click', e => {
             const el = e.target.closest('[data-show-page]');
             if (!el) return;
             if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
-            e.preventDefault();
-            showPage(el.dataset.showPage, el.dataset.hostel);
+            const page = el.dataset.showPage;
+            if (el.dataset.hostel || document.getElementById('page-' + page) || !el.getAttribute('href')) {
+                e.preventDefault();
+                showPage(page, el.dataset.hostel);
+            }
         });
 
-        // browser Back / Forward
-        window.addEventListener('popstate', () => {
-            showPage(pageForPath(location.pathname), null, { push: false });
-        });
-
-        // hamburger
         const hamburger = document.getElementById('hamburger');
         const navLinks = document.getElementById('navLinks');
         hamburger.addEventListener('click', () => {
@@ -112,10 +93,13 @@ window.PadmaHostel = window.PadmaHostel || {};
             hamburger.classList.toggle('open');
         });
 
-        // open the section that matches the address (e.g. /girls-hostel/)
-        const start = pageForPath(location.pathname);
-        showPage(start, null, { push: false, scroll: false });
-        history.replaceState({ page: start }, '', document.getElementById('page-' + start).dataset.url + location.search + location.hash);
+        const current = document.querySelector('.page.active') || document.querySelector('.page');
+        const pageName = current ? current.id.replace('page-', '') : pageForPath(location.pathname);
+        markPage(pageName);
+        if (pageName === 'contact') {
+            prefillHostel(new URLSearchParams(location.search).get('hostel'));
+        }
+        document.dispatchEvent(new CustomEvent('padma:pagechange', { detail: { page: pageName } }));
     }
 
     app.showPage = showPage;
