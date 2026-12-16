@@ -40,10 +40,15 @@ IG_GIRLS = 'https://www.instagram.com/padma_girls_hostel/'
 AREAS = ['Lalitpur', 'Pulchowk', 'Natole', 'Jawalakhel', 'Kumaripati', 'Manbhawan', 'Lagankhel', 'Satdobato']
 AREA_SERVED = [{'@type': 'Place', 'name': a + ', Lalitpur, Nepal' if a != 'Lalitpur' else 'Lalitpur, Nepal'} for a in AREAS]
 
+AMENITIES = [{'@type': 'LocationFeatureSpecification', 'name': n, 'value': True}
+             for n in ['Home-style meals', 'Wi-Fi', 'Laundry', '24/7 CCTV security', 'Study space']]
+
 BOYS = {
     '@type': 'Hostel',
     '@id': SITE + '/boys-hostel/#hostel',
     'name': 'Padma Boys Hostel',
+    'description': 'Boys hostel in Lalitpur, in Manbhawan, Kumaripati next to Virinchi College, near Jawalakhel and Lagankhel.',
+    'amenityFeature': AMENITIES,
     'url': SITE + '/boys-hostel/',
     'image': 'https://iili.io/BPLSjMx.jpg',
     'logo': 'https://iili.io/BPLSIyX.png',
@@ -59,6 +64,8 @@ GIRLS_1 = {
     '@type': 'Hostel',
     '@id': SITE + '/girls-hostel/#phase-1',
     'name': 'Padma Girls Hostel - Phase 1 (Pulchowk)',
+    'description': 'Girls hostel in Lalitpur, in Natole, Pulchowk near Labim Mall and Pulchowk Campus.',
+    'amenityFeature': AMENITIES,
     'url': SITE + '/girls-hostel/',
     'image': 'https://iili.io/BPLShnj.jpg',
     'logo': 'https://iili.io/BPLSzvt.png',
@@ -73,6 +80,7 @@ GIRLS_1 = {
 GIRLS_2 = dict(GIRLS_1, **{
     '@id': SITE + '/girls-hostel/#phase-2',
     'name': 'Padma Girls Hostel - Phase 2 (Kumaripati)',
+    'description': 'Girls hostel in Lalitpur, in Manbhawan, Kumaripati near Jawalakhel and Virinchi College.',
     'address': {'@type': 'PostalAddress', 'streetAddress': 'Manbhawan, Kumaripati',
                 'addressLocality': 'Lalitpur', 'addressCountry': 'NP'},
     'hasMap': 'https://maps.app.goo.gl/LUwvL9cheCqaGyYb9',
